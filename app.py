@@ -29,72 +29,71 @@ USAR_DEGRADADO = True
 
 # Colores principales del sitio.
 COLORES = {
-    # Fondo de la página. Estilo profesional suave, similar al anterior.
-    "fondo_solido": "#F6FBF8",
-    "fondo_degradado": "linear-gradient(135deg, #F6FBF8 0%, #EAF7EF 45%, #EAF3FF 100%)",
+    # Fondo oscuro premium
+    "fondo_solido": "#050816",
+    "fondo_degradado": "linear-gradient(135deg, #050816 0%, #0B1120 42%, #111827 100%)",
 
     # Textos
-    "texto": "#0F172A",
-    "texto_suave": "#475569",
+    "texto": "#F8FAFC",
+    "texto_suave": "#94A3B8",
     "texto_invertido": "#FFFFFF",
 
     # Marca y botones
-    "principal": "#16A34A",
-    "principal_hover": "#15803D",
-    "secundario": "#0EA5E9",
+    "principal": "#7C3AED",
+    "principal_hover": "#6D28D9",
+    "secundario": "#22D3EE",
     "whatsapp": "#22C55E",
     "danger": "#EF4444",
 
     # Tarjetas
-    "tarjeta": "#FFFFFF",
-    "tarjeta_suave": "#F8FAFC",
-    "borde": "#D9E2EC",
-    "sombra": "rgba(15, 23, 42, 0.12)",
+    "tarjeta": "#0F172A",
+    "tarjeta_suave": "#111C31",
+    "borde": "#24324A",
+    "sombra": "rgba(2, 8, 23, 0.42)",
 
     # Hero / portada
-    "hero_degradado": "linear-gradient(135deg, #0F766E 0%, #16A34A 52%, #0EA5E9 100%)",
+    "hero_degradado": "linear-gradient(135deg, #0F172A 0%, #1D4ED8 48%, #7C3AED 100%)",
     "hero_texto": "#FFFFFF",
-    "hero_texto_suave": "#ECFDF5",
+    "hero_texto_suave": "#D6E4FF",
 
     # Carrito flotante
-    "carrito_fondo": "#FFFFFF",
-    "carrito_texto": "#0F172A",
-    "carrito_borde": "#BBF7D0",
+    "carrito_fondo": "#0B1220",
+    "carrito_texto": "#F8FAFC",
+    "carrito_borde": "#334155",
 }
 
 # Colores de inputs, selectbox, number_input, textarea y dropdowns.
 # Esta es la parte que debes tocar para cambiar lo que aparece oscuro en tu captura.
 COLORES_FORMULARIO = {
     # Textos de los formularios
-    "label": "#0F172A",
-    "fondo": "#FFFFFF",
-    "texto": "#0F172A",
+    "label": "#E2E8F0",
+    "fondo": "#0F172A",
+    "texto": "#F8FAFC",
     "placeholder": "#64748B",
 
     # Bordes y foco
-    "borde": "#CBD5E1",
-    "borde_focus": "#16A34A",
-    "fondo_focus": "#FFFFFF",
+    "borde": "#334155",
+    "borde_focus": "#7C3AED",
+    "fondo_focus": "#111827",
 
     # Selectbox desplegable
-    "dropdown_fondo": "#FFFFFF",
-    "dropdown_texto": "#0F172A",
-    "dropdown_hover": "#ECFDF5",
-    "dropdown_seleccionado": "#BBF7D0",
+    "dropdown_fondo": "#0F172A",
+    "dropdown_texto": "#F8FAFC",
+    "dropdown_hover": "#1E293B",
+    "dropdown_seleccionado": "#312E81",
 
-    # Botones internos del number_input: los del - y +.
-    # Cambia estos si quieres otro estilo para cantidad.
-    "stepper_fondo": "#FFFFFF",
-    "stepper_texto": "#0F172A",
-    "stepper_borde": "#CBD5E1",
-    "stepper_hover": "#ECFDF5",
+    # Botones internos del number_input
+    "stepper_fondo": "#111827",
+    "stepper_texto": "#F8FAFC",
+    "stepper_borde": "#334155",
+    "stepper_hover": "#1E293B",
 }
 
 # Configuración visual rápida.
 ESTILO = {
-    "radio": 26,
+    "radio": 24,
     "radio_boton": 999,
-    "ancho_maximo": 1220,
+    "ancho_maximo": 1240,
     "altura_imagen": 230,
 }
 
@@ -1033,77 +1032,292 @@ def aplicar_estilos():
 
 
 def aplicar_estilos_extra():
-    """Ajustes finos del carrito y de los selectores de cantidad."""
+    """Tema oscuro premium + ajustes finos del carrito instantáneo."""
     st.markdown(
         f"""
         <style>
-        /* Selector de cantidad editable en productos */
-        .quantity-label {{
-            color: {COLORES_FORMULARIO['label']} !important;
-            font-size: 14px;
-            font-weight: 850;
-            margin: 10px 0 6px 0;
+        /* =========================
+           TEMA OSCURO PREMIUM FINAL
+           ========================= */
+
+        .stApp {{
+            background: {COLORES['fondo_degradado']} !important;
         }}
 
-        div[class*="st-key-qty_minus_"] button,
-        div[class*="st-key-qty_plus_"] button {{
-            height: 42px !important;
-            min-height: 42px !important;
-            padding: 0 !important;
-            border: 1px solid #BBF7D0 !important;
-            border-radius: 14px !important;
-            background: #F0FDF4 !important;
-            color: #14532D !important;
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06) !important;
-            font-size: 18px !important;
+        .main .block-container {{
+            max-width: {int(ESTILO['ancho_maximo'])}px;
+            padding-top: 1.25rem;
+            padding-bottom: 7rem;
+        }}
+
+        h1, h2, h3, h4, h5, h6, p, span, div, label {{
+            color: {COLORES['texto']} !important;
+        }}
+
+        div[data-testid="stMarkdownContainer"] p {{
+            color: {COLORES['texto_suave']} !important;
+        }}
+
+        .topbar {{
+            background: rgba(8, 13, 30, 0.82) !important;
+            border: 1px solid rgba(148, 163, 184, 0.16) !important;
+            box-shadow: 0 22px 55px rgba(2, 8, 23, 0.44) !important;
+            backdrop-filter: blur(18px) !important;
+        }}
+
+        .brand-title {{
+            color: {COLORES['texto']} !important;
+        }}
+
+        .brand-subtitle {{
+            color: {COLORES['texto_suave']} !important;
+        }}
+
+        .hero {{
+            background: {COLORES['hero_degradado']} !important;
+            border: 1px solid rgba(255,255,255,.10) !important;
+            box-shadow: 0 28px 80px rgba(2, 8, 23, .50) !important;
+        }}
+
+        .hero::after {{
+            background: rgba(255,255,255,.08) !important;
+            filter: blur(6px);
+        }}
+
+        .hero::before {{
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            left: -70px;
+            bottom: -90px;
+            border-radius: 999px;
+            background: rgba(34, 211, 238, .12);
+            filter: blur(8px);
+        }}
+
+        .badge {{
+            background: rgba(255,255,255,.10) !important;
+            border: 1px solid rgba(255,255,255,.14) !important;
+            color: {COLORES['hero_texto']} !important;
+        }}
+
+        .hero-title {{
+            color: {COLORES['hero_texto']} !important;
+        }}
+
+        .hero-text {{
+            color: {COLORES['hero_texto_suave']} !important;
+        }}
+
+        .info-card,
+        .product-card,
+        .cart-panel-card {{
+            background: rgba(15, 23, 42, .88) !important;
+            border: 1px solid rgba(148, 163, 184, .16) !important;
+            border-radius: {int(ESTILO['radio'])}px !important;
+            box-shadow: 0 20px 55px rgba(2, 8, 23, .42) !important;
+            backdrop-filter: blur(10px) !important;
+        }}
+
+        .info-card h3,
+        .product-title {{
+            color: {COLORES['texto']} !important;
+        }}
+
+        .info-card p,
+        .product-description {{
+            color: {COLORES['texto_suave']} !important;
+        }}
+
+        .product-category {{
+            color: {COLORES['secundario']} !important;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }}
+
+        .price {{
+            color: {COLORES['texto']} !important;
+        }}
+
+        .product-image-placeholder {{
+            background:
+                radial-gradient(circle at top right, rgba(124,58,237,.24), transparent 30%),
+                radial-gradient(circle at bottom left, rgba(34,211,238,.20), transparent 30%),
+                linear-gradient(135deg, #111827 0%, #182338 100%) !important;
+            border: 1px dashed rgba(148,163,184,.24) !important;
+            color: {COLORES['texto_suave']} !important;
+        }}
+
+        .color-dot {{
+            border: 1px solid rgba(255,255,255,.28) !important;
+        }}
+
+        .whatsapp-link {{
+            background: linear-gradient(135deg, {COLORES['whatsapp']}, #15803D) !important;
+            box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+        }}
+
+        .email-link {{
+            background: linear-gradient(135deg, {COLORES['principal']}, {COLORES['secundario']}) !important;
+            box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+        }}
+
+        .stButton > button {{
+            border: 0 !important;
+            border-radius: {int(ESTILO['radio_boton'])}px !important;
+            background: linear-gradient(135deg, {COLORES['principal']}, {COLORES['secundario']}) !important;
+            color: {COLORES['texto_invertido']} !important;
             font-weight: 950 !important;
+            box-shadow: 0 12px 28px rgba(124, 58, 237, .30) !important;
         }}
 
-        div[class*="st-key-qty_minus_"] button:hover,
-        div[class*="st-key-qty_plus_"] button:hover {{
-            background: #DCFCE7 !important;
-            border-color: {COLORES['principal']} !important;
+        .stButton > button * {{
+            color: {COLORES['texto_invertido']} !important;
+        }}
+
+        .stButton > button:hover {{
+            filter: brightness(1.08);
             transform: translateY(-1px);
         }}
 
-        div[class*="st-key-qty_minus_"] button *,
-        div[class*="st-key-qty_plus_"] button * {{
-            color: #14532D !important;
+        /* Formularios oscuros */
+        div[data-testid="stWidgetLabel"] p,
+        label,
+        .stSelectbox label,
+        .stTextInput label,
+        .stTextArea label,
+        .stNumberInput label,
+        .quantity-label,
+        .cart-qty-label {{
+            color: {COLORES_FORMULARIO['label']} !important;
+            font-weight: 850 !important;
+        }}
+
+        input,
+        textarea,
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="input"],
+        div[data-baseweb="base-input"],
+        div[data-baseweb="textarea"],
+        div[data-baseweb="input"] > div,
+        div[data-baseweb="base-input"] > div,
+        div[data-baseweb="textarea"] > div {{
+            background-color: {COLORES_FORMULARIO['fondo']} !important;
+            color: {COLORES_FORMULARIO['texto']} !important;
+            border: 1px solid {COLORES_FORMULARIO['borde']} !important;
+            border-radius: 14px !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }}
+
+        input:focus,
+        input:focus-visible,
+        textarea:focus,
+        textarea:focus-visible,
+        div[data-baseweb="select"] > div:focus-within,
+        div[data-baseweb="input"]:focus-within,
+        div[data-baseweb="base-input"]:focus-within,
+        div[data-baseweb="textarea"]:focus-within {{
+            background-color: {COLORES_FORMULARIO['fondo_focus']} !important;
+            border-color: {COLORES_FORMULARIO['borde_focus']} !important;
+            box-shadow: 0 0 0 3px {COLORES_FORMULARIO['borde_focus']}33 !important;
+        }}
+
+        input::placeholder,
+        textarea::placeholder {{
+            color: {COLORES_FORMULARIO['placeholder']} !important;
+            opacity: 1 !important;
+        }}
+
+        div[data-baseweb="select"] span,
+        div[data-baseweb="select"] svg,
+        div[data-baseweb="select"] * {{
+            color: {COLORES_FORMULARIO['texto']} !important;
+            fill: {COLORES_FORMULARIO['texto']} !important;
+        }}
+
+        div[data-baseweb="popover"],
+        div[data-baseweb="menu"],
+        ul[role="listbox"] {{
+            background: {COLORES_FORMULARIO['dropdown_fondo']} !important;
+            color: {COLORES_FORMULARIO['dropdown_texto']} !important;
+            border: 1px solid {COLORES_FORMULARIO['borde']} !important;
+            border-radius: 14px !important;
+        }}
+
+        li[role="option"],
+        div[role="option"] {{
+            background: {COLORES_FORMULARIO['dropdown_fondo']} !important;
+            color: {COLORES_FORMULARIO['dropdown_texto']} !important;
+        }}
+
+        li[role="option"]:hover,
+        div[role="option"]:hover {{
+            background: {COLORES_FORMULARIO['dropdown_hover']} !important;
+        }}
+
+        li[aria-selected="true"],
+        div[aria-selected="true"] {{
+            background: {COLORES_FORMULARIO['dropdown_seleccionado']} !important;
+        }}
+
+        .quantity-display {{
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid {COLORES_FORMULARIO['borde']} !important;
+            border-radius: 14px;
+            background: {COLORES_FORMULARIO['fondo']} !important;
+            color: {COLORES_FORMULARIO['texto']} !important;
+            font-size: 15px;
+            font-weight: 900;
+            box-shadow: 0 8px 18px rgba(2, 8, 23, 0.18);
+        }}
+
+        div[class*="st-key-qty_minus_"] button,
+        div[class*="st-key-qty_plus_"] button,
+        div[class*="st-key-cart_menos_"] button,
+        div[class*="st-key-cart_mas_"] button {{
+            background: #182338 !important;
+            color: {COLORES['texto']} !important;
+            border: 1px solid {COLORES['borde']} !important;
+            box-shadow: 0 8px 18px rgba(2, 8, 23, .18) !important;
+        }}
+
+        div[class*="st-key-qty_minus_"] button:hover,
+        div[class*="st-key-qty_plus_"] button:hover,
+        div[class*="st-key-cart_menos_"] button:hover,
+        div[class*="st-key-cart_mas_"] button:hover {{
+            background: #1E293B !important;
+            border-color: {COLORES['principal']} !important;
         }}
 
         div[class*="st-key-qty_manual_"] div[data-baseweb="input"],
-        div[class*="st-key-qty_manual_"] div[data-baseweb="base-input"] {{
-            height: 42px !important;
-            min-height: 42px !important;
-            border: 1px solid #BBF7D0 !important;
-            border-radius: 14px !important;
-            background: #FFFFFF !important;
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06) !important;
+        div[class*="st-key-qty_manual_"] div[data-baseweb="base-input"],
+        div[class*="st-key-cart_qty_"] div[data-baseweb="input"],
+        div[class*="st-key-cart_qty_"] div[data-baseweb="base-input"] {{
+            background: {COLORES_FORMULARIO['fondo']} !important;
+            border: 1px solid {COLORES_FORMULARIO['borde']} !important;
+            box-shadow: 0 8px 18px rgba(2, 8, 23, .18) !important;
         }}
 
-        div[class*="st-key-qty_manual_"] input {{
+        div[class*="st-key-qty_manual_"] input,
+        div[class*="st-key-cart_qty_"] input {{
+            color: {COLORES_FORMULARIO['texto']} !important;
+            background: transparent !important;
             text-align: center !important;
-            font-size: 15px !important;
             font-weight: 950 !important;
-            color: #0F172A !important;
-            border: 0 !important;
-            box-shadow: none !important;
-            outline: none !important;
         }}
 
-        div[class*="st-key-qty_manual_"] div[data-baseweb="input"]:focus-within,
-        div[class*="st-key-qty_manual_"] div[data-baseweb="base-input"]:focus-within {{
-            border-color: {COLORES['principal']} !important;
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, .16) !important;
-        }}
-
-        /* Carrito flotante profesional */
+        /* Carrito instantáneo con st.popover */
         .st-key-abrir_carrito_flotante {{
-            position: fixed;
-            right: 24px;
-            bottom: 24px;
-            z-index: 1000002;
-            width: 245px;
+            position: fixed !important;
+            right: 24px !important;
+            bottom: 24px !important;
+            z-index: 1000002 !important;
+            width: 260px !important;
         }}
 
         .st-key-abrir_carrito_flotante button {{
@@ -1111,6 +1325,20 @@ def aplicar_estilos_extra():
             border-radius: 999px !important;
             padding: 14px 18px !important;
             font-size: 15px !important;
+        }}
+
+        div[data-testid="stPopoverBody"] {{
+            background: rgba(11, 18, 32, .98) !important;
+            border: 1px solid {COLORES['carrito_borde']} !important;
+            border-radius: 24px !important;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, .48) !important;
+            backdrop-filter: blur(18px) !important;
+            max-height: min(720px, calc(100vh - 120px)) !important;
+            overflow-y: auto !important;
+        }}
+
+        div[data-testid="stPopoverBody"] * {{
+            color: {COLORES['texto']} !important;
         }}
 
         .st-key-panel_carrito_flotante {{
@@ -1124,21 +1352,14 @@ def aplicar_estilos_extra():
             overflow-x: hidden !important;
             padding: 18px !important;
             border-radius: 28px !important;
-            background: rgba(255, 255, 255, .98) !important;
+            background: rgba(11, 18, 32, .98) !important;
             border: 1px solid {COLORES['carrito_borde']} !important;
-            box-shadow: 0 28px 80px rgba(15, 23, 42, .34) !important;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, .45) !important;
             backdrop-filter: blur(18px) !important;
         }}
 
-        .st-key-panel_carrito_flotante > div {{
-            background: transparent !important;
-            border: 0 !important;
-            box-shadow: none !important;
-            padding: 0 !important;
-        }}
-
         .cart-drawer-title {{
-            color: #0F172A !important;
+            color: {COLORES['texto']} !important;
             font-size: 25px;
             font-weight: 950;
             letter-spacing: -0.04em;
@@ -1147,7 +1368,7 @@ def aplicar_estilos_extra():
         }}
 
         .cart-drawer-subtitle {{
-            color: #64748B !important;
+            color: {COLORES['texto_suave']} !important;
             font-size: 12px;
             font-weight: 800;
             margin-bottom: 14px;
@@ -1156,114 +1377,44 @@ def aplicar_estilos_extra():
         .cart-mini-item {{
             padding: 14px !important;
             border-radius: 20px !important;
-            border: 1px solid #BBF7D0 !important;
-            background: linear-gradient(135deg, #FFFFFF, #F0FDF4) !important;
+            border: 1px solid {COLORES['carrito_borde']} !important;
+            background: linear-gradient(135deg, #0F172A, #111C31) !important;
             margin: 12px 0 10px 0 !important;
-            box-shadow: 0 12px 26px rgba(15, 23, 42, .08) !important;
+            box-shadow: 0 12px 26px rgba(2, 8, 23, .24) !important;
         }}
 
-        .cart-mini-title {{
-            color: #0F172A !important;
-            font-size: 15px !important;
+        .cart-mini-title,
+        .cart-mini-price {{
+            color: {COLORES['texto']} !important;
             font-weight: 950 !important;
-            line-height: 1.2 !important;
-            margin-bottom: 5px !important;
         }}
 
         .cart-mini-meta {{
-            color: #475569 !important;
+            color: {COLORES['texto_suave']} !important;
             font-size: 12px !important;
             font-weight: 800 !important;
-            margin-bottom: 7px !important;
-        }}
-
-        .cart-mini-price {{
-            color: #0F172A !important;
-            font-size: 17px !important;
-            font-weight: 950 !important;
-        }}
-
-        .cart-qty-label {{
-            color: #475569 !important;
-            font-size: 12px;
-            font-weight: 850;
-            margin: 4px 0 6px 0;
-        }}
-
-        div[class*="st-key-cart_menos_"] button,
-        div[class*="st-key-cart_mas_"] button,
-        div[class*="st-key-cart_del_"] button,
-        div[class*="st-key-cerrar_carrito_flotante"] button {{
-            min-height: 38px !important;
-            height: 38px !important;
-            padding: 0 !important;
-            border-radius: 12px !important;
-            box-shadow: none !important;
-            font-size: 16px !important;
-            font-weight: 950 !important;
-        }}
-
-        div[class*="st-key-cart_menos_"] button,
-        div[class*="st-key-cart_mas_"] button {{
-            background: #F0FDF4 !important;
-            color: #14532D !important;
-            border: 1px solid #BBF7D0 !important;
         }}
 
         div[class*="st-key-cart_del_"] button {{
-            background: #FEF2F2 !important;
-            color: #991B1B !important;
-            border: 1px solid #FECACA !important;
+            background: #2A1216 !important;
+            color: #FCA5A5 !important;
+            border: 1px solid #7F1D1D !important;
         }}
 
         div[class*="st-key-cerrar_carrito_flotante"] button {{
-            background: #16A34A !important;
+            background: {COLORES['principal']} !important;
             color: #FFFFFF !important;
             border: 0 !important;
             border-radius: 999px !important;
-        }}
-
-        div[class*="st-key-cart_menos_"] button *,
-        div[class*="st-key-cart_mas_"] button *,
-        div[class*="st-key-cart_del_"] button *,
-        div[class*="st-key-cerrar_carrito_flotante"] button * {{
-            color: inherit !important;
-        }}
-
-        div[class*="st-key-cart_qty_"] div[data-baseweb="input"],
-        div[class*="st-key-cart_qty_"] div[data-baseweb="base-input"] {{
-            min-height: 38px !important;
-            height: 38px !important;
-            border: 1px solid #BBF7D0 !important;
-            border-radius: 12px !important;
-            background: #FFFFFF !important;
-            box-shadow: none !important;
-        }}
-
-        div[class*="st-key-cart_qty_"] input {{
-            text-align: center !important;
-            color: #0F172A !important;
-            font-size: 14px !important;
-            font-weight: 950 !important;
-            border: 0 !important;
-            outline: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-        }}
-
-        div[class*="st-key-cart_qty_"] div[data-baseweb="input"]:focus-within,
-        div[class*="st-key-cart_qty_"] div[data-baseweb="base-input"]:focus-within {{
-            border-color: {COLORES['principal']} !important;
-            box-shadow: 0 0 0 3px rgba(22, 163, 74, .16) !important;
         }}
 
         .cart-total-box {{
             margin-top: 12px;
             padding: 14px 16px;
             border-radius: 18px;
-            background: #F0FDF4;
-            border: 1px solid #BBF7D0;
-            color: #0F172A !important;
+            background: #111C31;
+            border: 1px solid {COLORES['carrito_borde']};
+            color: {COLORES['texto']} !important;
             font-size: 20px;
             font-weight: 950;
         }}
@@ -1274,11 +1425,35 @@ def aplicar_estilos_extra():
             box-shadow: 0 10px 24px rgba(239, 68, 68, .22) !important;
         }}
 
+        div[class*="st-key-cart_menos_"] button *,
+        div[class*="st-key-cart_mas_"] button *,
+        div[class*="st-key-cart_del_"] button *,
+        div[class*="st-key-cerrar_carrito_flotante"] button *,
+        div[class*="st-key-qty_minus_"] button *,
+        div[class*="st-key-qty_plus_"] button * {{
+            color: inherit !important;
+        }}
+
         @media (max-width: 700px) {{
+            .topbar {{
+                align-items: flex-start;
+                flex-direction: column;
+            }}
+
+            .nav-buttons {{
+                width: 100%;
+                justify-content: flex-start;
+            }}
+
+            .hero {{
+                padding: 26px;
+                min-height: 320px;
+            }}
+
             .st-key-abrir_carrito_flotante {{
-                right: 14px;
-                bottom: 14px;
-                width: calc(100vw - 28px);
+                right: 14px !important;
+                bottom: 14px !important;
+                width: calc(100vw - 28px) !important;
             }}
 
             .st-key-panel_carrito_flotante {{
@@ -1465,35 +1640,21 @@ def tarjeta_producto(producto, contexto="productos"):
 
 
 def carrito_flotante():
+    """Carrito flotante instantáneo.
+
+    Usa st.popover cuando está disponible: abrir/cerrar el carrito no recarga la página.
+    Los botones que cambian cantidades sí actualizan Streamlit, porque modifican el estado real del carrito.
+    """
     cantidad = cantidad_carrito()
     texto_boton = f"🛒 Cotización ({cantidad})" if cantidad else "🛒 Cotización"
 
-    st.button(
-        texto_boton,
-        key="abrir_carrito_flotante",
-        use_container_width=True,
-        on_click=toggle_carrito,
-    )
-
-    if not st.session_state.carrito_abierto:
-        return
-
-    with st.container(border=False, key="panel_carrito_flotante"):
-        encabezado, cerrar = st.columns([5, 1])
-
-        encabezado.markdown(
+    def contenido_carrito():
+        st.markdown(
             """
             <div class="cart-drawer-title">Cotización</div>
             <div class="cart-drawer-subtitle">Edita cantidades y envía por WhatsApp</div>
             """,
             unsafe_allow_html=True,
-        )
-
-        cerrar.button(
-            "✕",
-            key="cerrar_carrito_flotante",
-            use_container_width=True,
-            on_click=cerrar_carrito,
         )
 
         if not st.session_state.carrito:
@@ -1577,6 +1738,51 @@ def carrito_flotante():
             use_container_width=True,
             on_click=vaciar_carrito,
         )
+
+    with st.container(key="abrir_carrito_flotante"):
+        if hasattr(st, "popover"):
+            with st.popover(texto_boton, use_container_width=True):
+                contenido_carrito()
+        else:
+            st.button(
+                texto_boton,
+                key="abrir_carrito_flotante_fallback",
+                use_container_width=True,
+                on_click=toggle_carrito,
+            )
+
+    # Respaldo para versiones antiguas de Streamlit sin popover.
+    if not hasattr(st, "popover") and st.session_state.carrito_abierto:
+        with st.container(border=False, key="panel_carrito_flotante"):
+            encabezado, cerrar = st.columns([5, 1])
+            with encabezado:
+                st.markdown(
+                    """
+                    <div class="cart-drawer-title">Cotización</div>
+                    <div class="cart-drawer-subtitle">Edita cantidades y envía por WhatsApp</div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+            cerrar.button(
+                "✕",
+                key="cerrar_carrito_flotante",
+                use_container_width=True,
+                on_click=cerrar_carrito,
+            )
+
+            if not st.session_state.carrito:
+                st.markdown(
+                    """
+                    <div class="cart-empty-box">
+                        Tu cotización está vacía.<br>
+                        Agrega productos desde el catálogo.
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            else:
+                contenido_carrito()
 
 
 # ============================================================
