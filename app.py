@@ -35,7 +35,7 @@ COLORES = {
 
     # Textos
     "texto": "#F8FAFC",
-    "texto_suave": "#94A3B8",
+    "texto_suave": "#FFFFFF",
     "texto_invertido": "#FFFFFF",
 
     # Marca y botones
